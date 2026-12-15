@@ -55,6 +55,11 @@ jobs:
         timeout-minutes: 5
         run: flutter test
 
+      - name: Run Android unit tests
+        working-directory: android
+        timeout-minutes: 10
+        run: ./gradlew :app:testDebugUnitTest
+
       - name: Build debug APK
         run: flutter build apk --debug
 
