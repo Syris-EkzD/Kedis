@@ -7,7 +7,6 @@ import android.net.Uri
 import android.os.StatFs
 import android.provider.OpenableColumns
 import android.system.Os
-import android.text.Html
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
@@ -279,9 +278,7 @@ internal class KnowledgeChannel(
                 blob.dispose()
             }
             // Return only plain text. No WebView, scripts, active links or image loads.
-            val text = if (item.mimetype.startsWith("text/html")) {
-                Html.fromHtml(raw, Html.FROM_HTML_MODE_LEGACY).toString()
-            } else raw
+            val text = ArticleTextExtractor.extract(raw, item.mimetype)
             check(text.isNotBlank()) { "No readable text was found." }
             return mapOf(
                 "title" to entry.title,
