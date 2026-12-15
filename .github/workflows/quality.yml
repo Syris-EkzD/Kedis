@@ -58,5 +58,10 @@ jobs:
       - name: Build debug APK
         run: flutter build apk --debug
 
+      - name: Run Android unit tests
+        working-directory: android
+        timeout-minutes: 10
+        run: ./gradlew :app:testDebugUnitTest
+
       - name: Check Git diff whitespace
         run: git diff --check

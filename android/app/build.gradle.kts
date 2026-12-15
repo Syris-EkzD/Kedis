@@ -43,6 +43,12 @@ kotlin {
     }
 }
 
+dependencies {
+    implementation("org.kiwix:libkiwix:2.6.0")
+    implementation("org.jsoup:jsoup:1.24.1")
+    testImplementation("junit:junit:4.13.2")
+}
+
 flutter {
     source = "../.."
 }
